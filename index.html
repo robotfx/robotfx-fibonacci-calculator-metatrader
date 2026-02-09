@@ -1,0 +1,289 @@
+<div class="post-body post-content">
+<style> 
+table tr td{
+  border:1px solid #CCCCCC;border-width: 1px;padding:5px;
+}
+table input,table form,table textarea,table button {-webkit-appearance: auto;  -moz-appearance: auto; appearance: auto;} 
+.accbutton{
+-webkit-border-radius: 5px;
+-moz-border-radius: 5px;
+border-radius: 5px;
+-webkit-box-shadow: rgba(0,0,0,1) 0 1px 0;
+-moz-box-shadow: rgba(0,0,0,1) 0 1px 0;
+box-shadow: rgba(0,0,0,1) 0 1px 0;
+padding: 4px 7px;
+width: 170px;
+clear: none;
+display: block;
+text-decoration: none;
+margin: auto;
+height: 35px;
+line-height: 23px;
+text-align: center;
+font-weight: bold;
+cursor: pointer; 
+}
+input {
+max-width: 147px;
+}
+</style>
+<table class="contentpaneopen" style="width:100%;border-spacing: 0;"><tbody><tr><td valign="top">
+<script type="text/javascript">// <![CDATA[
+// <![CDATA[
+function CalcFibo(){
+var H = document.getElementById('H');
+var L = document.getElementById('L');
+
+var r0 = document.getElementById('r0');
+var r1 = document.getElementById('r1');
+var r2 = document.getElementById('r2');
+var r3 = document.getElementById('r3');
+var r4 = document.getElementById('r4');
+var r5 = document.getElementById('r5');
+
+var r0r = document.getElementById('r0r');
+var r1r = document.getElementById('r1r');
+var r2r = document.getElementById('r2r');
+var r3r = document.getElementById('r3r');
+var r4r = document.getElementById('r4r');
+var r5r = document.getElementById('r5r');
+
+	if(!H.value){
+		//alert('Enter trend High price, please.');
+		//document.forms["f"]["H"].style.border = "1px solid red";
+		document.getElementById("errorH").innerHTML = "Enter trend High price, please.";
+		document.getElementById("errorH").style.display= "block";
+		document.getElementById("H").style.border= "2px solid red";
+		document.getElementById("L").style.border= "2px inset";
+		return false;
+	}
+	else if(!L.value){
+		//alert('Enter trend Low price, please.');
+		document.getElementById("errorH").innerHTML = "Enter trend Low price, please.";
+		document.getElementById("errorH").style.display= "block";
+		document.getElementById("L").style.border= "2px solid red";
+		document.getElementById("H").style.border= "2px inset";
+		return false;
+	}
+	else{
+	  var lowprice=parseInt(L.value);
+          var highprice=parseInt(H.value);
+          document.getElementById("errorH").style.display= "none";
+          document.getElementById("H").style.border= "2px inset";
+          document.getElementById("L").style.border= "2px inset";
+	  if(lowprice > highprice){
+	    //alert('Low price should not be higher than High price!');
+	    document.getElementById("errorH").innerHTML = "Low price should not be higher than High price!";
+	    document.getElementById("L").style.border= "2px solid red";
+	    document.getElementById("H").style.border= "2px solid red";
+		document.getElementById("errorH").style.display= "block";
+	    return false;
+          }
+	}
+	var tofix = 4;
+	if ((H.value.substring(1,2) != ".") && (H.value.substring(1,2) != ",")) tofix = 2;
+	else tofix = 4;
+	dif = (1*H.value - 1*L.value);
+	var t;
+	t = H.value*1;
+	r0.value = t.toFixed(tofix);
+	t = 1*L.value + dif*61.8/100;
+	r1.value = t.toFixed(tofix);
+	t = 1*L.value + dif*50/100;
+	r2.value = t.toFixed(tofix);
+	t = 1*L.value + dif*38.2/100;
+	r3.value = t.toFixed(tofix);
+	t = 1*L.value + dif*23.6/100;
+	r4.value = t.toFixed(tofix);
+	t = 1*L.value;
+	r5.value = t.toFixed(tofix);
+
+	t = L.value*1;
+	r0r.value = t.toFixed(tofix);
+	t = 1*H.value - dif*61.8/100;
+	r1r.value = t.toFixed(tofix);
+	t = 1*H.value - dif*50/100;
+	r2r.value = t.toFixed(tofix);
+	t = 1*H.value - dif*38.2/100;
+	r3r.value = t.toFixed(tofix);
+	t = 1*H.value - dif*23.6/100;
+	r4r.value = t.toFixed(tofix);
+	t = 1*H.value;
+	r5r.value = t.toFixed(tofix);
+}
+
+function GetURLParameter(sParam)
+{
+    var sPageURL = window.location.search.substring(1);
+    var sURLVariables = sPageURL.split('&');
+    for (var i = 0; i < sURLVariables.length; i++) 
+    {
+        var sParameterName = sURLVariables[i].split('=');
+        if (sParameterName[0] == sParam) 
+        {
+            return sParameterName[1];
+        }
+    }
+}
+(function() {
+	var refid = GetURLParameter('refid');
+	var reflink = document.getElementById('reflink');
+	if(refid != undefined){
+		reflink.setAttribute('href', 'https://hotforex.com/?refid='+refid+'');
+	}
+
+})();
+// ]]>
+// ]]></script><form id="f" style="padding: 5px;width: 100%;"><table border="0" style="font-size: 13px;width: 100%;"><tbody><tr><td width="60%">High price:</td><td width="40%"><input class="f2" id="H" name="H" type="text"/></td><td> </td><label id="errorH" style="border:2px solid red; display:none"></label><td> </td></tr><tr><td>Low price:</td><td><input class="f2" id="L" name="L" type="text"/></td><td> </td></tr><tr><td> </td><td><input class="f2 accbutton" onclick="CalcFibo();" type="button" value="Calculate"/></td><td> </td></tr><tr><td> </td><td>Direct</td><td>Reverse</td></tr><tr><td>100,0% Retracement Value:</td><td><input class="f2" id="r0" name="r0" type="text"/></td><td><input class="f2" id="r0r" name="r0r" type="text"/></td></tr><tr><td>61,8% Retracement Value:</td><td><input class="f2" id="r1" name="r1" type="text"/></td><td><input class="f2" id="r1r" name="r1r" type="text"/></td></tr><tr><td>50,0% Retracement Value:</td><td><input class="f2" id="r2" name="r2" type="text"/></td><td><input class="f2" id="r2r" name="r2r" type="text"/></td></tr><tr><td>38,2% Retracement Value:</td><td><input class="f2" id="r3" name="r3" type="text"/></td><td><input class="f2" id="r3r" name="r3r" type="text"/></td></tr><tr><td>23,6% Retracement Value:</td><td><input class="f2" id="r4" name="r4" type="text"/></td><td><input class="f2" id="r4r" name="r4r" type="text"/></td></tr><tr><td>0,0% Retracement Value:</td><td><input class="f2" id="r5" name="r5" type="text"/></td><td><input class="f2" id="r5r" name="r5r" type="text"/></td></tr></tbody></table></form></td></tr></tbody></table>
+<script>
+//<![CDATA[
+document.addEventListener('DOMContentLoaded', function () {
+    // --- PART 1: Remove links to nonexistent anchors ---
+    const linkshDiv = document.querySelector('.linksh');
+    if (linkshDiv) {
+        const links = linkshDiv.querySelectorAll('a');
+        links.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                const targetId = href.substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (!targetElement) {
+                    link.style.display = 'none';
+                }
+            }
+        });
+    }
+
+    // --- PART 2: Lazy-load YouTube iframe ---
+    const container = document.querySelector('.youtube-lazy');
+    if (!container) return;
+
+    const videoId = container.getAttribute('data-video-id');
+    const si = container.getAttribute('data-si');
+
+    function createIframe(src = null) {
+        if (container.querySelector("iframe")) return;
+
+        const iframe = document.createElement("iframe");
+        iframe.setAttribute("width", "560");
+        iframe.setAttribute("height", "315");
+        iframe.setAttribute("frameborder", "0");
+        iframe.setAttribute("allowfullscreen", "");
+        iframe.setAttribute("loading", "lazy");
+        iframe.setAttribute("title", "YouTube video player");
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        iframe.setAttribute("name", "youtubeframe");
+        iframe.src = src || `https://www.youtube.com/embed/${videoId}?autoplay=1&si=${encodeURIComponent(si)}`;
+
+        container.innerHTML = "";
+        container.appendChild(iframe);
+    }
+
+    function scrollToIframeCenter() {
+        container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // On thumbnail click
+    container.addEventListener("click", () => {
+        createIframe();
+        scrollToIframeCenter();
+    });
+
+    // On ▶️ link click
+    document.querySelectorAll('a[target="youtubeframe"]').forEach(link => {
+        link.addEventListener("click", (e) => {
+            const iframeExists = container.querySelector("iframe");
+            if (!iframeExists) {
+                e.preventDefault();
+                createIframe(link.href);
+                setTimeout(() => {
+                    window.open(link.href, "youtubeframe");
+                    scrollToIframeCenter();
+                }, 200);
+            } else {
+                scrollToIframeCenter();
+            }
+        });
+    });
+});
+//]]>
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Fibonacci Calculator",
+  "url": "https://www.robotfx.org/p/fibonacci-calculator.html",
+  "description": "High price: &#160; &#160; Low price: &#160; &#160; &#160; &#160; Direct Reverse 100,0% Retracement Value: 61,8% Retracement Value: 50,0% Retracement Value: 38,2% Retracement Value: 23,6% Retracement Value: 0,0% Retracement Va&#8230;",
+  "operatingSystem": "MetaTrader 4, MetaTrader 5 (Windows, macOS, Linux with Wine/VM)",
+  "applicationCategory": "https://schema.org/FinanceApplication",
+  "applicationSuite": "MetaTrader",
+  
+    "screenshot": {
+      "@type": "ImageObject",
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjp75CL5feBC7QYmLKNcIU4PU6_T5zv3w_qW7dPZ01x67l8enIpkXgNGhjTQ_91zTj9MaAaG2abP8_ccEUvxFlb8LAZ5b2s17mH9OO-y4qhShO7h2PfItjxXYU_eSQtI3M7G0qc2c22Sx_HWH9vvaqInwqmS-1IzeVauznK00gH2_oG85PsLRreoazmsXuh/s16000-e90/robotfx_forex_trading_tools.jpg"
+    },
+  
+  "publisher": {
+    "@type": "Organization",
+    "name": "RobotFX Team",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://blogger.googleusercontent.com/img/a/AVvXsEjqDhYXLdZI2Hzi6vkQ2pnPz20A0rNyP3HTYoia8-RUD3170pCSfv77ACpX05KJt2iIgwDcm6N79AqUxzKoAFgIupT-XgEC9rzlwDH4hBMKDACgfLPjg2UaySbCEQUW9mZnMlHq_n0q4WC8juOoEAtodFyQcP_M0J9fxW3c3UUy6z7L9oYzcOgG-anlGA=s128-e365-rw"
+    }
+  },
+  "datePublished": "2023-03-01T09:33:00-08:00",
+  "dateModified": "2023-03-01T09:33:00-08:00",
+  "offers": {
+    "@type": "Offer",
+    "availability": "https://schema.org/InStock",
+    "price": "0",
+    "priceCurrency": "USD",
+    "url": "https://www.robotfx.org/p/fibonacci-calculator.html"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": "1"
+  },
+  "review": [
+    
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use Fibonacci Calculator",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Functions",
+      "text": "Explore the core functions of the Fibonacci Calculator."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Charts",
+      "text": "Check the charts to see Fibonacci Calculator examples and understand how it works."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Settings",
+      "text": "Adjust the Fibonacci Calculator settings according to the instructions and your preferences."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Videos",
+      "text": "Watch tutorial videos for a better understanding of how Fibonacci Calculator works."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Download",
+      "text": "Download the Fibonacci Calculator and copy it in the MetaTrader folder."
+    }
+  ]
+}
+</script>
+</div>
